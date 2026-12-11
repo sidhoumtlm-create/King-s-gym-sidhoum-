@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King’s Gym Sidhoum</title>
+<style>
+:root{--bg:#000;--panel:#111;--line:#2a2a2a;--y:#FFD400;--t:#f5f5f5;--mut:#a8a8a8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#000e;backdrop-filter:blur(6px);border-bottom:2px solid var(--y);display:flex;align-items:center;gap:14px;padding:8px 5%}
+.logo{width:56px;height:56px;border-radius:50%;flex:none}
+header b{color:var(--y);font-size:1.15rem;letter-spacing:.5px;direction:ltr}
+nav{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem}
+nav a:hover{color:var(--y)}
+.hero{position:relative;min-height:78vh;display:grid;place-items:center;text-align:center;padding:40px 5%;overflow:hidden}
+.hero .bg{position:absolute;inset:0;border-radius:0;border:0;opacity:.45}
+.hero div.in{position:relative;z-index:1}
+.hero h1{color:var(--y);font-size:clamp(2.4rem,9vw,5.5rem);line-height:1.1;direction:ltr;font-weight:900;text-transform:uppercase}
+.hero p{margin:14px auto 24px;max-width:520px;color:var(--t);font-size:1.15rem}
+.btn{display:inline-block;background:var(--y);color:#000;font-weight:700;padding:12px 28px;border:0;border-radius:6px;font-size:1rem;cursor:pointer;font-family:inherit}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+section{padding:56px 5%;max-width:1100px;margin:auto}
+h2{color:var(--y);font-size:1.9rem;margin-bottom:6px;border-inline-start:6px solid var(--y);padding-inline-start:12px}
+.sub{color:var(--mut);margin-bottom:22px}
+.slot{position:relative;display:grid;place-items:center;background:var(--panel) center/cover no-repeat;border:2px dashed #555;color:var(--mut);cursor:pointer;text-align:center;font-size:.9rem;min-height:160px;border-radius:8px;overflow:hidden}
+.slot:hover{border-color:var(--y);color:var(--y)}
+.slot.has{border-style:solid;border-color:var(--line)}
+.slot.has span{display:none}
+.slot input{display:none}
+.banner{min-height:150px;margin-bottom:24px}
+.logo.slot{min-height:0;border-radius:50%;font-size:.65rem;line-height:1.2;padding:4px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.grid .slot{aspect-ratio:4/3}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card .slot{border-radius:0;aspect-ratio:1/1;border-width:0 0 2px}
+.card .tx{padding:12px 14px}
+.card h3{font-size:1.05rem}
+.price{color:var(--y);font-weight:700}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:14px;text-align:center;border:1px solid var(--line)}
+th{background:var(--y);color:#000}
+td:first-child{background:var(--panel);font-weight:700;color:var(--y)}
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.plan{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:24px;text-align:center}
+.plan.top{border-color:var(--y)}
+.plan h3{font-size:1.2rem}
+.plan .p{color:var(--y);font-size:2.2rem;font-weight:900;margin:8px 0}
+.plan ul{list-style:none;padding:0;color:var(--mut)}
+.plan li{padding:4px 0;border-top:1px solid var(--line)}
+[contenteditable]:focus{outline:1px dashed var(--y)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:14px;max-width:640px}
+label{font-weight:700}
+input[type=text],input[type=tel],textarea{width:100%;background:#000;color:var(--t);border:1px solid #444;border-radius:6px;padding:10px;font:inherit}
+textarea{min-height:120px;resize:vertical}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.stars input{position:absolute;opacity:0}
+.stars label{font-size:2.2rem;color:#444;cursor:pointer;line-height:1}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:var(--y)}
+.stars input:focus-visible+label{outline:2px solid #fff}
+#ok{display:none;background:var(--y);color:#000;padding:12px;border-radius:6px;font-weight:700}
+footer{border-top:2px solid var(--y);text-align:center;padding:22px;color:var(--mut)}
+footer b{color:var(--y);direction:ltr;display:inline-block}
+.hint{background:#1a1500;border:1px solid var(--y);color:var(--y);padding:10px 5%;font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="hint">💡 اضغط على أي مربع منقّط لاختيار صورتك (الشعار، الصور، المكملات...). الصور تُحفظ في متصفحك.</div>
+
+<header>
+  <label class="slot logo" data-key="logo"><span>ضع الشعار</span><input type="file" accept="image/*"></label>
+  <b>KING’S GYM SIDHOUM</b>
+  <nav>
+    <a href="#gallery">القاعة</a><a href="#supp">المكملات</a><a href="#time">المواعيد</a><a href="#prices">الأسعار</a><a href="#feedback">الشكاوى</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <label class="slot bg" data-key="hero"><span>اضغط لوضع صورة الواجهة</span><input type="file" accept="image/*"></label>
+  <div class="in">
+    <h1>King’s Gym<br>Sidhoum</h1>
+    <p>قاعة رياضة للرجال والنساء: بناء الأجسام، كروس فيت، كيك بوكسينغ وجيوجيتسو.</p>
+    <a class="btn" href="#prices">اشترك الآن</a>
+  </div>
+</div>
+
+<section id="gallery">
+  <h2>صور القاعة</h2>
+  <p class="sub">تعرّف على القاعة من الداخل.</p>
+  <label class="slot banner" data-key="gal-banner"><span>صورة عريضة لهذا القسم</span><input type="file" accept="image/*"></label>
+  <div class="grid">
+    <label class="slot" data-key="gal1"><span>صورة 1</span><input type="file" accept="image/*"></label>
+    <label class="slot" data-key="gal2"><span>صورة 2</span><input type="file" accept="image/*"></label>
+    <label class="slot" data-key="gal3"><span>صورة 3</span><input type="file" accept="image/*"></label>
+    <label class="slot" data-key="gal4"><span>صورة 4</span><input type="file" accept="image/*"></label>
+    <label class="slot" data-key="gal5"><span>صورة 5</span><input type="file" accept="image/*"></label>
+    <label class="slot" data-key="gal6"><span>صورة 6</span><input type="file" accept="image/*"></label>
+  </div>
+</section>
+
+<section id="supp">
+  <h2>المكملات الغذائية</h2>
+  <p class="sub">مكملات متوفرة داخل القاعة. (اضغط على الاسم أو السعر لتعديله)</p>
+  <label class="slot banner" data-key="supp-banner"><span>صورة عريضة لهذا القسم</span><input type="file" accept="image/*"></label>
+  <div class="grid">
+    <div class="card"><label class="slot" data-key="s1"><span>صورة المنتج</span><input type="file" accept="image/*"></label><div class="tx"><h3 contenteditable>بروتين واي</h3><div class="price" contenteditable>0000 دج</div></div></div>
+    <div class="card"><label class="slot" data-key="s2"><span>صورة المنتج</span><input type="file" accept="image/*"></label><div class="tx"><h3 contenteditable>كرياتين</h3><div class="price" contenteditable>0000 دج</div></div></div>
+    <div class="card"><label class="slot" data-key="s3"><span>صورة المنتج</span><input type="file" accept="image/*"></label><div class="tx"><h3 contenteditable>BCAA</h3><div class="price" contenteditable>0000 دج</div></div></div>
+    <div class="card"><label class="slot" data-key="s4"><span>صورة المنتج</span><input type="file" accept="image/*"></label><div class="tx"><h3 contenteditable>مكمل آخر</h3><div class="price" contenteditable>0000 دج</div></div></div>
+  </div>
+</section>
+
+<section id="time">
+  <h2>مواعيد العمل</h2>
+  <p class="sub">عدّل الساعات حسب برنامجك.</p>
+  <label class="slot banner" data-key="time-banner"><span>صورة عريضة لهذا القسم</span><input type="file" accept="image/*"></label>
+  <div class="scroll">
+    <table>
+      <tr><th>الفترة</th><th>من يحق له الدخول</th><th>الساعات</th></tr>
+      <tr><td>الصباح</td><td>نساء فقط</td><td contenteditable>08:00 - 12:00</td></tr>
+      <tr><td>المساء</td><td>رجال ونساء</td><td contenteditable>16:00 - 22:00</td></tr>
+      <tr><td>كروس فيت</td><td>حصة جماعية</td><td contenteditable>اكتب الأيام والساعة</td></tr>
+      <tr><td>كيك بوكسينغ</td><td>حصة جماعية</td><td contenteditable>اكتب الأيام والساعة</td></tr>
+      <tr><td>جيوجيتسو</td><td>حصة جماعية</td><td contenteditable>اكتب الأيام والساعة</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="prices">
+  <h2>أسعار الاشتراكات</h2>
+  <p class="sub">اضغط على أي نص لتعديله.</p>
+  <label class="slot banner" data-key="price-banner"><span>صورة عريضة لهذا القسم</span><input type="file" accept="image/*"></label>
+  <div class="plans">
+    <div class="plan"><h3 contenteditable>شهري</h3><div class="p" contenteditable>0000 دج</div><ul><li contenteditable>دخول حر للقاعة</li><li contenteditable>ميزة إضافية</li></ul></div>
+    <div class="plan top"><h3 contenteditable>3 أشهر</h3><div class="p" contenteditable>0000 دج</div><ul><li contenteditable>دخول حر للقاعة</li><li contenteditable>حصص جماعية</li></ul></div>
+    <div class="plan"><h3 contenteditable>سنوي</h3><div class="p" contenteditable>0000 دج</div><ul><li contenteditable>دخول حر للقاعة</li><li contenteditable>كل الحصص</li></ul></div>
+  </div>
+</section>
+
+<section id="feedback">
+  <h2>الشكاوى والتقييم</h2>
+  <p class="sub">رأيك يساعدنا على التحسّن.</p>
+  <label class="slot banner" data-key="fb-banner"><span>صورة عريضة لهذا القسم</span><input type="file" accept="image/*"></label>
+  <form id="f">
+    <div><label for="n">الاسم</label><input type="text" id="n" required></div>
+    <div><label for="ph">رقم الهاتف (اختياري)</label><input type="tel" id="ph"></div>
+    <div><label>تقييمك للقاعة</label>
+      <div class="stars" role="radiogroup" aria-label="التقييم من 5 نجوم">
+        <input type="radio" name="r" id="r5" value="5"><label for="r5" title="5">★</label>
+        <input type="radio" name="r" id="r4" value="4"><label for="r4" title="4">★</label>
+        <input type="radio" name="r" id="r3" value="3"><label for="r3" title="3">★</label>
+        <input type="radio" name="r" id="r2" value="2"><label for="r2" title="2">★</label>
+        <input type="radio" name="r" id="r1" value="1"><label for="r1" title="1">★</label>
+      </div></div>
+    <div><label for="m">شكواك أو ملاحظتك</label><textarea id="m" required></textarea></div>
+    <button class="btn" type="submit">إرسال</button>
+    <div id="ok">تم الإرسال. شكرًا لك!</div>
+  </form>
+</section>
+
+<footer>© <b>King’s Gym Sidhoum</b> — العنوان: ........ — الهاتف: ........</footer>
+
+<script>
+// ===== الصور: اضغط على أي مربع لاختيار صورة =====
+function store(k,v){try{localStorage.setItem('kg_'+k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem('kg_'+k)}catch(e){return null}}
+function show(el,src){el.style.backgroundImage='url('+src+')';el.classList.add('has')}
+document.querySelectorAll('.slot[data-key]').forEach(function(el){
+  var k=el.dataset.key,s=load(k);if(s)show(el,s);
+  el.querySelector('input').addEventListener('change',function(e){
+    var f=e.target.files[0];if(!f)return;
+    var img=new Image,u=URL.createObjectURL(f);
+    img.onload=function(){
+      var m=1100,r=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');
+      c.width=img.width*r;c.height=img.height*r;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      var d=c.toDataURL('image/jpeg',.8);show(el,d);store(k,d);URL.revokeObjectURL(u)};
+    img.src=u});
+});
+// ===== نموذج الشكاوى =====
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d={n:n.value,ph:ph.value,m:m.value,r:(document.querySelector('input[name=r]:checked')||{}).value||'0',t:new Date().toISOString()};
+  try{var a=JSON.parse(localStorage.getItem('kg_msgs')||'[]');a.push(d);localStorage.setItem('kg_msgs',JSON.stringify(a))}catch(x){}
+  this.reset();document.getElementById('ok').style.display='block';
+});
+</script>
+</body>
+</html>
